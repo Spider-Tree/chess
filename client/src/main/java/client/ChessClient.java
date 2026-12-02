@@ -62,11 +62,10 @@ public class ChessClient {
     }
 
     public String logIn(String... params) throws ResponseException{
-        if (params.length >=1){
+        if (params.length == 2){
             try {
-                String username = params[0];
-                String password = params[1];
-                server.logIn(username,password);
+
+                server.logIn(params[0],params[1]);
             }
            catch (ResponseException ex){
                 if (ex.getCode() == ResponseException.Code.UNAUTHORIZED_ERROR){
@@ -74,19 +73,67 @@ public class ChessClient {
                 }
            }
         }
-        throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Expected: <username> <password>");
+        throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Expected: <USERNAME> <PASSWORD>");
     }
     public String register(String... params) throws ResponseException{
-        return null;
+        if (params.length ==3){
+            try {
+                server.register(params[0], params[1], params[2]);
+
+            }
+            catch (ResponseException ex){
+                if (ex.getCode() == ResponseException.Code.CLIENT_ERROR){
+                    throw new ResponseException(ResponseException.Code.CLIENT_ERROR, "Error: Username Already Taken" );
+                }
+            }
+        }
+        throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Expected: <USERNAME> <PASSWORD> <EMAIL>");
     }
     public String createGame(String... params) throws ResponseException{
-        return null;
+        assertLogIn();
+         if (params.length==1){
+            try {
+                server.createGame(params[0]);
+            }
+            catch (ResponseException ex){
+                if (ex.getCode() == ResponseException.Code.ALREADY_TAKEN_ERROR){
+                    throw new ResponseException(ResponseException.Code.CLIENT_ERROR, "Expected: <NAME>" );
+                }
+            }
+        }
+        throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Expected: <NAME>");
     }
     public String joinGame(String... params) throws ResponseException{
-        return null;
+        assertLogIn();
+         if (params.length==2){
+            try {
+                String gameID=params[0];
+                String color = params[1];
+                if (color.equals("WHITE")||color.equals("BLACK")){
+                    server.joinGame(gameID,color);
+                }
+                throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Error: Invalid Color");
+            }
+            catch (ResponseException ex){
+                if (ex.getCode()== ResponseException.Code.ALREADY_TAKEN_ERROR){
+                    throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Chosen color is taken");
+                }
+                else if (ex.getCode()== ResponseException.Code.CLIENT_ERROR){
+                    throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Expected: <ID> [WHITE|BLACK]");
+                }
+            }
+        }
+        throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Expected: <ID> [WHITE|BLACK]");
     }
     public String logOut() throws ResponseException{
-        return null;
+         assertLogIn();
+       try{
+           server.logOut();
+       }
+       catch (ResponseException ex){
+           throw new ResponseException(ResponseException.Code.SERVER_ERROR,"Logout Unsuccesful");
+       }
+       return "placeholder";
     }
     public String observeGame(String... params) throws ResponseException{
         return null;
@@ -120,7 +167,7 @@ public class ChessClient {
 
     private void assertLogIn() throws ResponseException{
         if (state == State.SIGNEDOUT){
-            throw new ResponseException(ResponseException.Code.UNAUTHORIZED_ERROR,"You must sing in ");
+            throw new ResponseException(ResponseException.Code.UNAUTHORIZED_ERROR,"You must sign in ");
         }
     }
 }

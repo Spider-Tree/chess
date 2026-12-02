@@ -31,8 +31,8 @@ public class ServerFacade {
         return handleResponse(response, AuthData.class);
     }
 
-    public void logOut(String authToken) throws ResponseException{
-        var request = buildRequest("DELETE", "/session", authToken);
+    public void logOut() throws ResponseException{
+        var request = buildRequest("DELETE", "/session",null);
         var response = sendRequest(request);
          handleResponse(response,null);
     }
