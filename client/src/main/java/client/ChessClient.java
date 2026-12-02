@@ -52,6 +52,7 @@ public class ChessClient {
                 case "join" -> joinGame(params);
                 case "logout" -> logOut();
                 case "observe" -> observeGame(params);
+                case "list" -> listGames(params);
                 case "quit" -> "quit";
                 default -> help();
             };
@@ -90,6 +91,9 @@ public class ChessClient {
     public String observeGame(String... params) throws ResponseException{
         return null;
     }
+    public String listGames(String... params) throws ResponseException{
+        return null;
+    }
 
     public String help(){
         if (state==State.SIGNEDOUT){
@@ -105,6 +109,7 @@ public class ChessClient {
                     - create <NAME> - create a game
                     - join <ID> [WHITE|BLACK] - join a game
                     - observe <ID> - watch a game
+                    - list - lists all games
                     - logout
                     - quit
                     - help - lists possible commands

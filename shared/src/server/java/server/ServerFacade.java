@@ -25,6 +25,36 @@ public class ServerFacade {
     return handleResponse(response,AuthData.class);
     }
 
+    public AuthData register(String username, String password, String email) throws ResponseException{
+        var request = buildRequest("POST", "/user", username+" "+password+" "+email);
+        var response = sendRequest(request);
+        return handleResponse(response, AuthData.class);
+    }
+
+    public void logOut(String authToken) throws ResponseException{
+        var request = buildRequest("DELETE", "/session", authToken);
+        var response = sendRequest(request);
+         handleResponse(response,null);
+    }
+
+    public int createGame( String gameName) throws ResponseException {
+        var request = buildRequest("POST", "/game",gameName);
+        var response = sendRequest(request);
+        return handleResponse(response,int.class);
+    }
+    public void listGames() throws ResponseException{
+        //come back to as it need more work
+    }
+    public void joinGame(String playerColor, String gameID) throws ResponseException{
+        var request = buildRequest("PUT", "/game", playerColor+" "+ gameID);
+        var response = sendRequest(request);
+        handleResponse(response,null);
+    }
+
+    public void observeGame(String gameID) throws ResponseException{
+        //have no idea what to do for this.
+    }
+
     private HttpRequest buildRequest(String method, String path, Object body){
         var request = HttpRequest.newBuilder()
                 .uri(URI.create(serverUrl + path))
