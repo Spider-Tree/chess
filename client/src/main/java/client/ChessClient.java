@@ -11,10 +11,11 @@ public class ChessClient {
     private String username=null;
     private final ServerFacade server;
     private State state = State.SIGNEDOUT;
-    public ChessClient(String serverURL) throws ResponseException {
+     public ChessClient(String serverURL) throws ResponseException {
         server = new ServerFacade(serverURL);
 
     }
+
     public void run() {
         System.out.println(SET_TEXT_COLOR_BLACK+"Welcome to the chess game. Sign in to start");
         System.out.print(SET_TEXT_COLOR_DARK_GREY+help());
@@ -64,8 +65,13 @@ public class ChessClient {
             try {
                 String username = params[0];
                 String password = params[1];
-
+                server.logIn(username,password);
             }
+           catch (ResponseException ex){
+                if (ex.getCode() == ResponseException.Code.UNAUTHORIZED_ERROR){
+                    throw new ResponseException(ResponseException.Code.CLIENT_ERROR, "Error: Password or Username Invalid" );
+                }
+           }
         }
         throw new ResponseException(ResponseException.Code.CLIENT_ERROR,"Expected: <username> <password>");
     }

@@ -13,9 +13,11 @@ import java.net.http.HttpResponse;
 public class ServerFacade {
     private final HttpClient client = HttpClient.newHttpClient();
     private final String serverUrl;
+
     public ServerFacade(String url){
         serverUrl = url;
     }
+
     public AuthData logIn(String username,String password) throws ResponseException {
     var request = buildRequest("POST", "/session",username+" "+password);
     var response = sendRequest(request);
