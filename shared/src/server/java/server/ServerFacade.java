@@ -34,7 +34,7 @@ public class ServerFacade {
     public void logOut() throws ResponseException{
         var request = buildRequest("DELETE", "/session",null);
         var response = sendRequest(request);
-         handleResponse(response,null);
+        handleResponse(response,null);
     }
 
     public int createGame( String gameName) throws ResponseException {

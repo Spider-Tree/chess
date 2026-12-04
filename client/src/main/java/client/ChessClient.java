@@ -139,7 +139,12 @@ public class ChessClient {
         return null;
     }
     public String listGames(String... params) throws ResponseException{
-        return null;
+         assertLogIn();
+         try {server.listGames();}
+         catch (ResponseException ex){
+             throw new ResponseException(ResponseException.Code.SERVER_ERROR,"List Unsuccesful");
+         }
+         return "placeholder";
     }
 
     public String help(){
