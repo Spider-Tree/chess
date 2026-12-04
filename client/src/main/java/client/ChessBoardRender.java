@@ -86,69 +86,81 @@ public class ChessBoardRender {
             }
         }
     }
-    private void printSquare(PrintStream out, ChessBoard board, ChessPosition position){
-        if ((position.getRow()+ position.getColumn())%2==1){
+    private void printSquare(PrintStream out, ChessBoard board, ChessPosition position) {
+        if ((position.getRow() + position.getColumn()) % 2 == 0) {
             out.print(SET_BG_COLOR_WHITE);
-        }
-        else{
+        } else {
             out.print(SET_BG_COLOR_BLACK);
         }
-        if (board.getPiece(position)!=null){
-        switch (board.getPiece(position).toString()) {
-            case "B": {
-                out.print(SET_TEXT_COLOR_YELLOW);
-                out.print(WHITE_BISHOP);
+
+        if (board.getPiece(position) != null) {
+            switch (board.getPiece(position).toString()) {
+                case "B": {
+                    out.print(SET_TEXT_COLOR_MAGENTA);
+                    out.print(WHITE_BISHOP);
+                    break;
+                }
+                case "K": {
+                    out.print(SET_TEXT_COLOR_MAGENTA);
+                    out.print(WHITE_KING);
+                    break;
+                }
+                case "N": {
+                    out.print(SET_TEXT_COLOR_MAGENTA);
+                    out.print(WHITE_KNIGHT);
+                    break;
+                }
+                case "Q": {
+                    out.print(SET_TEXT_COLOR_MAGENTA);
+                    out.print(WHITE_QUEEN);
+                    break;
+                }
+                case "P": {
+                    out.print(SET_TEXT_COLOR_MAGENTA);
+                    out.print(WHITE_PAWN);
+                    break;
+                }
+                case "R": {
+                    out.print(SET_TEXT_COLOR_MAGENTA);
+                    out.print(WHITE_ROOK);
+                    break;
+                }
+                case "b": {
+                    out.print(SET_TEXT_COLOR_RED);
+                    out.print(BLACK_BISHOP);
+                    break;
+                }
+                case "k": {
+                    out.print(SET_TEXT_COLOR_RED);
+                    out.print(BLACK_KING);
+                    break;
+                }
+                case "n": {
+                    out.print(SET_TEXT_COLOR_RED);
+                    out.print(BLACK_KNIGHT);
+                    break;
+                }
+                case "q": {
+                    out.print(SET_TEXT_COLOR_RED);
+                    out.print(BLACK_QUEEN);
+                    break;
+                }
+                case "p": {
+                    out.print(SET_TEXT_COLOR_RED);
+                    out.print(BLACK_PAWN);
+                    break;
+                }
+                case "r": {
+                    out.print(SET_TEXT_COLOR_RED);
+                    out.print(BLACK_ROOK);
+                    break;
+                }
+                default: {
+                    out.print(EMPTY);
+                    break;
+                }
             }
-            case "K": {
-                out.print(SET_TEXT_COLOR_YELLOW);
-                out.print(WHITE_KING);
-            }
-            case "N": {
-                out.print(SET_TEXT_COLOR_YELLOW);
-                out.print(WHITE_KNIGHT);
-            }
-            case "Q": {
-                out.print(SET_TEXT_COLOR_YELLOW);
-                out.print(WHITE_QUEEN);
-            }
-            case "P": {
-                out.print(SET_TEXT_COLOR_YELLOW);
-                out.print(WHITE_PAWN);
-            }
-            case "R": {
-                out.print(SET_TEXT_COLOR_YELLOW);
-                out.print(WHITE_ROOK);
-            }
-            case "b": {
-                out.print(SET_TEXT_COLOR_MAGENTA);
-                out.print(BLACK_BISHOP);
-            }
-            case "k": {
-                out.print(SET_TEXT_COLOR_MAGENTA);
-                out.print(BLACK_KING);
-            }
-            case "n": {
-                out.print(SET_TEXT_COLOR_MAGENTA);
-                out.print(BLACK_KNIGHT);
-            }
-            case "q": {
-                out.print(SET_TEXT_COLOR_MAGENTA);
-                out.print(BLACK_QUEEN);
-            }
-            case "p": {
-                out.print(SET_TEXT_COLOR_MAGENTA);
-                out.print(BLACK_PAWN);
-            }
-            case "r": {
-                out.print(SET_TEXT_COLOR_MAGENTA);
-                out.print(BLACK_ROOK);
-            }
-            default: {
-                out.print(EMPTY);
-            }
-        }
-        }
-        else {
+        } else {
             out.print(EMPTY);
         }
 

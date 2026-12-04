@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
     private static ChessBoardRender render = new ChessBoardRender();
      @Test
      void headerRenders() {
+         board.resetBoard();
          render.renderChessBoard(board, ChessGame.TeamColor.WHITE);
          //render.renderChessBoard(board, ChessGame.TeamColor.BLACK);
      }
