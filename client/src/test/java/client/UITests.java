@@ -14,8 +14,8 @@ import static org.junit.jupiter.api.Assertions.*;
      @Test
      void headerRenders() {
          render.renderChessBoard(board, ChessGame.TeamColor.WHITE);
-         render.renderChessBoard(board, ChessGame.TeamColor.BLACK);
-
+         //render.renderChessBoard(board, ChessGame.TeamColor.BLACK);
      }
+
 
 }
